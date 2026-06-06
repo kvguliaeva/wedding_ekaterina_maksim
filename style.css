@@ -1,0 +1,229 @@
+:root {
+  --sage: #9ba89d;
+  --sage-dark: #758276;
+  --paper: #f7f4ee;
+  --text: #3f493f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #dedbd2;
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+.pdf-invite {
+  width: min(100%, 500px);
+  margin: 0 auto;
+  background: var(--sage);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+}
+
+.invite-canvas {
+  position: relative;
+  width: 100%;
+}
+
+.pdf-base {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.hotspot {
+  position: absolute;
+  z-index: 4;
+  display: block;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.01);
+  cursor: pointer;
+}
+
+.hotspot:focus-visible,
+.slider-hit:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.hotspot--map {
+  left: 36.8%;
+  top: 51.62%;
+  width: 26.6%;
+  height: 0.7%;
+}
+
+.hotspot--survey {
+  left: 26.7%;
+  top: 78.6%;
+  width: 46.6%;
+  height: 0.9%;
+}
+
+.hotspot--maxim {
+  left: 24%;
+  top: 82.83%;
+  width: 53%;
+  height: 0.45%;
+}
+
+.hotspot--ekaterina {
+  left: 24%;
+  top: 83.3%;
+  width: 57%;
+  height: 0.45%;
+}
+
+.plan-slider {
+  position: absolute;
+  z-index: 3;
+  left: 10%;
+  top: 38.35%;
+  width: 80%;
+  height: 8.95%;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.plan-mask {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 11%;
+  width: 82%;
+  height: 84%;
+  background: #919b93;
+  pointer-events: none;
+}
+
+.plan-card {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  max-width: 288px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.plan-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px rgba(68, 76, 70, 0.12));
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.plan-card.is-changing img {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.slider-hit {
+  position: absolute;
+  z-index: 4;
+  top: 33%;
+  width: 24%;
+  height: 19%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.slider-hit--next {
+  right: 0;
+}
+
+.slider-dots {
+  position: absolute;
+  z-index: 3;
+  bottom: 1.2%;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.slider-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.slider-dots .is-active {
+  background: #ffffff;
+}
+
+.countdown {
+  position: absolute;
+  z-index: 3;
+  left: 12%;
+  top: 72.2%;
+  width: 76%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(62, 70, 64, 0.22);
+}
+
+.countdown div {
+  padding: 9px 3px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.countdown strong {
+  display: block;
+  font-size: 27px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.countdown span {
+  display: block;
+  margin-top: 5px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+@media (max-width: 420px) {
+  .plan-card {
+    width: 74%;
+  }
+
+  .countdown {
+    gap: 5px;
+  }
+
+  .countdown strong {
+    font-size: 23px;
+  }
+
+  .countdown span {
+    font-size: 13px;
+  }
+}

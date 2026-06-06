@@ -1,0 +1,72 @@
+const planItems = [
+  {
+    src: "assets/guests.png",
+    alt: "11:00 Сбор гостей",
+  },
+  {
+    src: "assets/ceremony.png",
+    alt: "11:50 Церемония бракосочетания, ул. Молодогвардейская, д. 238",
+  },
+  {
+    src: "assets/banquet.png",
+    alt: "16:00 Праздничный банкет",
+  },
+];
+
+let currentPlanIndex = 0;
+
+const planCard = document.querySelector(".plan-card");
+const planImage = document.querySelector("[data-plan-image]");
+const dots = [...document.querySelectorAll(".slider-dots span")];
+
+function renderPlan(index) {
+  currentPlanIndex = (index + planItems.length) % planItems.length;
+  const item = planItems[currentPlanIndex];
+
+  planCard.classList.add("is-changing");
+  window.setTimeout(() => {
+    planImage.src = item.src;
+    planImage.alt = item.alt;
+    dots.forEach((dot, dotIndex) => {
+      dot.classList.toggle("is-active", dotIndex === currentPlanIndex);
+    });
+    planCard.classList.remove("is-changing");
+  }, 180);
+}
+
+document.querySelector("[data-next]").addEventListener("click", () => {
+  renderPlan(currentPlanIndex + 1);
+});
+
+const WEDDING_DATE = new Date("2026-09-11T11:00:00+04:00");
+const counters = {
+  days: document.querySelector('[data-count="days"]'),
+  hours: document.querySelector('[data-count="hours"]'),
+  minutes: document.querySelector('[data-count="minutes"]'),
+  seconds: document.querySelector('[data-count="seconds"]'),
+};
+
+function pad(value) {
+  return String(value).padStart(2, "0");
+}
+
+function updateCountdown() {
+  const diff = WEDDING_DATE - new Date();
+
+  if (diff <= 0) {
+    counters.days.textContent = "0";
+    counters.hours.textContent = "00";
+    counters.minutes.textContent = "00";
+    counters.seconds.textContent = "00";
+    return;
+  }
+
+  const totalSeconds = Math.floor(diff / 1000);
+  counters.days.textContent = Math.floor(totalSeconds / 86400);
+  counters.hours.textContent = pad(Math.floor((totalSeconds % 86400) / 3600));
+  counters.minutes.textContent = pad(Math.floor((totalSeconds % 3600) / 60));
+  counters.seconds.textContent = pad(totalSeconds % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
